@@ -1,0 +1,10 @@
+test_credentials:
+  username: 'a.a***i@hotmail.co.uk'
+  password: 'Entertainment**'
+
+test_data:
+  search_term: 'Budget'
+  
+urls:
+  base_url: 'https://www.london.gov.uk'
+  talk_london: '/talk-london/'
