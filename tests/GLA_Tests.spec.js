@@ -51,14 +51,14 @@ test('User is able to filter by open results', async ({ page }) => {
     await homePage.applyFilterButton();
 
     // Get filtered results with status
-    const searchResultsFiltered = await searchPage.getSearchResultsStatus();
+    const searchResultsFiltered = await searchPage.getSearchResults();
     await expect(searchResultsFiltered.first()).toBeVisible();
 
     // Check that all results returned are open
     const resultCount = await searchResultsFiltered.count();
 
     for (let i = 0; i < resultCount; i++) {
-        await expect(searchResults.nth(i)).toContainText(/open/i);
+        await expect(searchResultsFiltered.nth(i)).toContainText(/open/i);
     }
 });
 

@@ -4,4 +4,5 @@ const searchPageSelectors = {
     searchResultsStatus: '.content-status'
 };
 
+
 module.exports = searchPageSelectors;
