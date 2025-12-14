@@ -38,8 +38,11 @@ class SearchPage extends BasePage {
         }
         return searchResults;
     }
-}
 
-module.exports = SearchPage;
+    async waitForSearchResults() {
+        const searchResults = await this.getSearchResults();
+        await searchResults.first().waitFor({ timeout: 10000 });
+    }
+}
 
 module.exports = SearchPage;

@@ -24,6 +24,9 @@ test('User is able to search with relevant keyword', async ({ page }) => {
     // Perform search
     await homePage.clickSearchButton();
     await searchPage.performSearch(testData.search_term);
+    
+    // Wait for search results to load
+    await searchPage.waitForSearchResults();
 
     // Verify search results
     const searchResults = await searchPage.getSearchResults();
@@ -40,6 +43,9 @@ test('User is able to filter by open results', async ({ page }) => {
     // Perform search
     await homePage.clickSearchButton();
     await searchPage.performSearch("london");
+    
+    // Wait for search results to load
+    await searchPage.waitForSearchResults();
 
     // Verify search results are visible
     const searchResults = await searchPage.getSearchResults();
